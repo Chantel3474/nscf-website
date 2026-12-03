@@ -1,0 +1,30 @@
+# Site settings — edit these to change what appears across the whole site.
+title: National Shark Conservation Forum
+short_title: NSCF
+description: >-
+  A voluntary, multi-stakeholder platform for collaboration on the conservation
+  and management of sharks, rays, skates and chimaeras in South Africa.
+# Leave blank to hide, or add a shared forum inbox (avoid personal addresses).
+contact_email: ""
+
+timezone: Africa/Johannesburg
+permalink: /announcements/:year/:month/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: announcements/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

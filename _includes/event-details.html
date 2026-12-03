@@ -1,0 +1,5 @@
+<dl class="event-details">
+  <div><dt>Date</dt><dd>{{ include.event.event_date | date: "%A %-d %B %Y" }}</dd></div>
+  {% if include.event.event_time %}<div><dt>Time</dt><dd>{{ include.event.event_time }}</dd></div>{% endif %}
+  {% if include.event.location %}<div><dt>Where</dt><dd>{{ include.event.location }}</dd></div>{% endif %}
+</dl>

@@ -1,0 +1,14 @@
+---
+layout: default
+title: Announcements
+permalink: /announcements/
+---
+<h1>Announcements</h1>
+<p>News about upcoming Forum meetings, working group activities, consultations and other events the Forum is involved in.
+<a href="{{ '/announcements/feed.xml' | relative_url }}">Subscribe via RSS</a>.</p>
+
+{% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for y in years %}
+  <h2>{{ y.name }}</h2>
+  <ul class="cards">{% for p in y.items %}{% include announcement-card.html post=p %}{% endfor %}</ul>
+{% endfor %}

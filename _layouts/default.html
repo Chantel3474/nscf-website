@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand-mark" aria-hidden="true">{{ site.short_title }}</span>
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        {% assign nav = "Home:/,About:/about/,Announcements:/announcements/,Meetings:/meetings/,Resources:/resources/" | split: "," %}
+        {% for item in nav %}
+          {% assign parts = item | split: ":" %}
+          {% assign active = false %}
+          {% if page.url == parts[1] %}{% assign active = true %}{% endif %}
+          {% if parts[1] == "/announcements/" and page.layout == "post" %}{% assign active = true %}{% endif %}
+          <a href="{{ parts[1] | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  {% if page.hero %}
+  <section class="hero">
+    <div class="wrap">
+      <h1>{{ page.hero.title }}</h1>
+      <p>{{ page.hero.text }}</p>
+    </div>
+  </section>
+  {% endif %}
+
+  <main class="wrap content">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>{{ site.title }}</strong> — a voluntary association of stakeholders working on chondrichthyan conservation in South Africa.</p>
+      <p>
+        {% if site.contact_email != "" %}<a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a> · {% endif %}
+        <a href="{{ '/announcements/feed.xml' | relative_url }}">Subscribe to announcements (RSS)</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

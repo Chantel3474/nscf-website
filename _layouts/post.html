@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="post">
+  <p class="eyebrow">{% if page.category_label %}{{ page.category_label }} · {% endif %}Posted {{ page.date | date: "%-d %B %Y" }}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.event_date %}{% include event-details.html event=page %}{% endif %}
+  {{ content }}
+  <p class="back"><a href="{{ '/announcements/' | relative_url }}">← All announcements</a></p>
+</article>

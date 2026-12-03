@@ -1,0 +1,44 @@
+---
+layout: default
+title: Home
+hero:
+  title: National Shark Conservation Forum
+  text: Bringing together government, scientists, NGOs, fisheries, tourism and ocean users to work together on the conservation of South Africa's sharks, rays, skates and chimaeras.
+---
+{% assign now = site.time | date: "%Y-%m-%d" %}
+{% assign upcoming = "" | split: "" %}
+{% assign events = site.posts | where_exp: "p", "p.event_date" | sort: "event_date" %}
+{% for p in events %}
+  {% assign d = p.event_date | date: "%Y-%m-%d" %}
+  {% if d >= now %}{% assign upcoming = upcoming | push: p %}{% endif %}
+{% endfor %}
+
+<section>
+  <h2>Upcoming meetings &amp; events</h2>
+  {% if upcoming.size > 0 %}
+    <ul class="cards">{% for p in upcoming %}{% include announcement-card.html post=p %}{% endfor %}</ul>
+  {% else %}
+    <p class="muted">No upcoming events are scheduled right now. Check back soon, or <a href="{{ '/announcements/feed.xml' | relative_url }}">subscribe to announcements</a>.</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Latest announcements</h2>
+  <ul class="cards">{% for p in site.posts limit:3 %}{% include announcement-card.html post=p %}{% endfor %}</ul>
+  <p><a href="{{ '/announcements/' | relative_url }}">See all announcements →</a></p>
+</section>
+
+<section class="grid-3">
+  <div class="panel">
+    <h3>Why it matters</h3>
+    <p>South Africa is home to around 194 chondrichthyan species, with high endemism. About 42% of species occurring in our waters are threatened.</p>
+  </div>
+  <div class="panel">
+    <h3>What we do</h3>
+    <p>We provide a neutral platform for discussion, resolutions and recommendations, and help connect research to policy and management.</p>
+  </div>
+  <div class="panel">
+    <h3>Get involved</h3>
+    <p>Membership is voluntary and open to anyone working with or interested in sharks and rays. <a href="{{ '/about/' | relative_url }}">Learn more about the Forum</a>.</p>
+  </div>
+</section>
